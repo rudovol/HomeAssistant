@@ -1,0 +1,22 @@
+blueprint:
+  name: Heating Boost
+  description: >
+    Temporarily boost the heating for a specified duration.
+  domain: automation
+  input:
+    heating_entity:
+      name: Heating Entity
+      description: The heating entity to boost.
+      selector:
+        entity:
+          domain: climate
+        multiple: true  
+    boost_duration:
+      name: Boost Duration
+      description: Duration to boost the heating (in minutes).
+      default: 15
+      selector:
+        number:
+          min: 1
+          max: 120
+          unit_of_measurement: minutes
